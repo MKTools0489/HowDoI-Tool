@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>How Do I? - GMEX Customer Experience Excellence</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --red: #CC0000;
+      --background: #F0F0F0;
+      --foreground: #1A1A1A;
+      --card: #ffffff;
+      --secondary: #1A1A1A;
+      --muted: #888888;
+      --border: #E0E0E0;
+      --amber: #C97800;
+      --amber-bg: #FFF5E0;
+      --amber-border: #E8C060;
+      --green: #196035;
+      --green-bg: #ECF7F0;
+      --green-border: #7DBFA0;
+      --blue: #1a4c8c;
+      --blue-bg: #EBF2FF;
+      --blue-border: #7DAFD4;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.5;
+    }
+    
+    /* ==================== LANDING PAGE ==================== */
+    .landing-page {
+      min-height: 100vh;
+    }
+    
+    .landing-page.hidden {
+      display: none;
+    }
+    
+    /* Hero Section */
+    .hero-landing {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--secondary), var(--secondary), #000);
+    }
+    
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.1;
+      background: radial-gradient(circle at 25% 25%, rgba(204, 0, 0, 0.3) 0%, transparent 50%),
+                  radial-gradient(circle at 75% 75%, rgba(204, 0, 0, 0.2) 0%, transparent 50%);
+    }
+    
+    .hero-bar {
+      height: 4px;
+      background: var(--red);
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 3rem 1rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: bold;
+      margin-bottom: 1rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .hero-title {
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.85;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-title-how {
+      display: block;
+      font-size: 4rem;
+      color: white;
+    }
+    
+    .hero-title-doi {
+      display: block;
+      font-size: 4rem;
+      color: var(--red);
+    }
+    
+    @media (min-width: 768px) {
+      .hero-title-how, .hero-title-doi {
+        font-size: 5.5rem;
+      }
+    }
+    
+    .hero-subtitle {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    
+    /* Landing Search */
+    .landing-search {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .landing-search-box {
+      position: relative;
+      display: flex;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .landing-search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 1rem 1.25rem;
+      color: white;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    
+    .landing-search-input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+    
+    .landing-search-btn {
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.85rem;
+    }
+    
+    .landing-search-btn:hover {
+      background: #a00000;
+    }
+    
+    /* Quick Search Tags */
+    .quick-searches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .quick-search {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .quick-search:hover {
+      background: rgba(204,0,0,0.3);
+      border-color: rgba(204,0,0,0.5);
+      color: white;
+    }
+    
+    /* CTA Button */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.85rem;
+      transition: transform 0.2s;
+    }
+    
+    .cta-btn:hover {
+      transform: scale(1.05);
+    }
+    
+    /* Quick Stats */
+    .quick-stats {
+      position: relative;
+      z-index: 20;
+      margin-top: -2rem;
+      padding: 0 1rem;
+    }
+    
+    .quick-stats-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 768px) {
+      .quick-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .quick-stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .quick-stat-icon {
+      padding: 0.5rem;
+      background: rgba(204,0,0,0.1);
+      border-radius: 8px;
+      font-size: 1.25rem;
+    }
+    
+    .quick-stat-label {
+      font-size: 0.6rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: bold;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .quick-stat-value {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--red);
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      line-height: 1;
+    }
+    
+    .quick-stat-desc {
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+    
+    /* Trending Section */
+    .trending-section {
+      padding: 3rem 1rem;
+    }
+    
+    .section-container-landing {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-header-landing {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .section-title-landing {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .section-subtitle-landing {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    
+    .section-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--red);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    
+    .section-link:hover {
+      text-decoration: underline;
+    }
+    
+    /* Trending Cards */
+    .trending-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    @media (min-width: 768px) {
+      .trending-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .trending-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      overflow: hidden;
+    }
+    
+    .trending-card:hover {
+      border-color: rgba(204,0,0,0.5);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .trending-rank {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+    
+    .trending-badge {
+      display: inline-block;
+      color: white;
+      font-size: 0.6rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    
+    .trending-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .trending-icon {
+      font-size: 2rem;
+    }
+    
+    .trending-title {
+      font-weight: bold;
+      font-size: 0.95rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .trending-category {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    
+    .trending-popularity {
+      margin-bottom: 0.75rem;
+    }
+    
+    .popularity-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    
+    .popularity-searches {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    
+    .popularity-bar {
+      height: 0.625rem;
+      background: var(--background);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    
+    .popularity-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.5s;
+    }
+    
+    .trending-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .trending-sla {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    
+    .trending-sla strong {
+      color: var(--green);
+    }
+    
+    .trending-arrow {
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    
+    .trending-card:hover .trending-arrow {
+      transform: translateX(4px);
+      color: var(--red);
+    }
+    
+    /* Top Categories */
+    .top-categories-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    
+    .top-categories-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .top-categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 768px) {
+      .top-categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .top-category {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: rgba(240,240,240,0.5);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: left;
+    }
+    
+    .top-category:hover {
+      background: var(--background);
+    }
+    
+    .top-cat-icon {
+      font-size: 1.25rem;
+    }
+    
+    .top-cat-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .top-cat-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .top-cat-bar-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+    
+    .top-cat-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--card);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    
+    .top-cat-fill {
+      height: 100%;
+      border-radius: 9999px;
+    }
+    
+    .top-cat-percent {
+      font-size: 0.65rem;
+      font-weight: bold;
+      color: var(--muted);
+    }
+    
+    /* Category Cards Section */
+    .categories-section {
+      padding: 3rem 1rem;
+      background: rgba(240,240,240,0.3);
+    }
+    
+    .categories-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    
+    @media (min-width: 640px) {
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    @media (min-width: 1280px) {
+      .categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .category-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      overflow: hidden;
+    }
+    
+    .category-card:hover {
+      border-color: rgba(204,0,0,0.5);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .category-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .category-title {
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .category-card:hover .category-title {
+      color: var(--red);
+    }
+    
+    .category-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .category-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .category-cases {
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      background: rgba(204,0,0,0.1);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .category-arrow {
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    
+    .category-card:hover .category-arrow {
+      transform: translateX(4px);
+      color: var(--red);
+    }
+    
+    /* Features Section */
+    .features-section {
+      padding: 3rem 1rem;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .feature-card {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      background: rgba(204,0,0,0.1);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    
+    .feature-title {
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .feature-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    
+    /* Landing Footer */
+    .landing-footer {
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+    
+    .landing-footer-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .landing-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .footer-bar {
+      width: 4px;
+      height: 2rem;
+      background: var(--red);
+      border-radius: 2px;
+    }
+    
+    .footer-brand-label {
+      font-size: 0.65rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .footer-brand-name {
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--red);
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .landing-footer-info {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
+    }
+    
+    /* ==================== CONSULTA PAGE ==================== */
+    .consulta-page {
+      display: none;
+    }
+    
+    .consulta-page.visible {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+    
+    @media (max-width: 900px) {
+      .consulta-page.visible {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-header {
+        display: block !important;
+      }
+    }
+    
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      background: var(--secondary);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+    }
+    
+    .mobile-header .sidebar-eyebrow {
+      font-size: 0.59rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: bold;
+      margin-bottom: 0.25rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .mobile-header .sidebar-title {
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .mobile-header .sidebar-title span:first-child {
+      font-size: 1.75rem;
+      color: white;
+    }
+    
+    .mobile-header .sidebar-title span:last-child {
+      font-size: 1.75rem;
+      color: var(--red);
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      background: var(--secondary);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    
+    .sidebar-bar {
+      height: 5px;
+      background: var(--red);
+    }
+    
+    .sidebar-brand {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    
+    .sidebar-eyebrow {
+      font-size: 0.59rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .sidebar-title {
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.9;
+    }
+    
+    .sidebar-title span:first-child {
+      display: block;
+      font-size: 2.3rem;
+      color: white;
+    }
+    
+    .sidebar-title span:last-child {
+      display: block;
+      font-size: 2.3rem;
+      color: var(--red);
+    }
+    
+    .sidebar-desc {
+      margin-top: 0.75rem;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+    }
+    
+    .sidebar-nav {
+      padding: 1rem 1.5rem;
+    }
+    
+    .nav-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .nav-item {
+      display: block;
+      color: rgba(255,255,255,0.55);
+      padding: 0.5rem 0.75rem;
+      font-size: 0.78rem;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-bottom: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .nav-item:hover, .nav-item.active {
+      color: white;
+      background: rgba(255,255,255,0.07);
+    }
+    
+    .nav-item.active {
+      background: rgba(204,0,0,0.2);
+      border-left: 3px solid var(--red);
+    }
+    
+    .sidebar-footer {
+      margin: 1rem 1.5rem 1.5rem;
+      padding: 0.75rem;
+      background: rgba(204,0,0,0.1);
+      border: 1px solid rgba(204,0,0,0.22);
+      border-radius: 6px;
+      text-align: center;
+    }
+    
+    .sidebar-footer p {
+      font-size: 0.63rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .sidebar-footer strong {
+      color: var(--red);
+      font-weight: 900;
+    }
+    
+    /* Main Content */
+    .main {
+      padding: 1.5rem;
+      overflow-x: hidden;
+    }
+    
+    /* Back Button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      padding: 0;
+      transition: color 0.2s;
+    }
+    
+    .back-btn:hover {
+      color: var(--red);
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .hero-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    
+    .hero-title-consulta {
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .hero-subtitle-consulta {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      max-width: 600px;
+    }
+    
+    .version-badge {
+      background: rgba(204,0,0,0.1);
+      color: var(--red);
+      border: 1.5px solid rgba(204,0,0,0.22);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.67rem;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      white-space: nowrap;
+    }
+    
+    /* Search Section */
+    .search-section {
+      margin-bottom: 1rem;
+    }
+    
+    .search-container {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .search-input:focus {
+      border-color: var(--red);
+    }
+    
+    .search-btn {
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background 0.2s;
+    }
+    
+    .search-btn:hover {
+      background: #a00000;
+    }
+    
+    .clear-btn {
+      background: var(--muted);
+      color: white;
+      border: none;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background 0.2s;
+    }
+    
+    .clear-btn:hover {
+      background: #666;
+    }
+    
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .filter-chip {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: white;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    
+    .filter-chip:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    
+    .filter-chip.active {
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+    }
+    
+    .results-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .stat-icon {
+      font-size: 1.3rem;
+    }
+    
+    .stat-label {
+      font-size: 0.59rem;
+      color: var(--muted);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+      margin: 0.25rem 0;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .stat-description {
+      font-size: 0.67rem;
+      color: var(--muted);
+    }
+    
+    /* Section Container */
+    .section-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    
+    .section-container.hidden {
+      display: none;
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 1rem;
+      background: var(--secondary);
+    }
+    
+    .section-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .section-subtitle {
+      font-size: 0.70rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.25rem;
+    }
+    
+    .cases-badge {
+      background: var(--red);
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      white-space: nowrap;
+    }
+    
+    /* Cases Grid */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+    }
+    
+    @media (max-width: 1024px) {
+      .cases-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .case-card {
+      padding: 1rem;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    
+    .case-card.hidden {
+      display: none;
+    }
+    
+    .case-card:nth-child(2n) {
+      border-right: none;
+    }
+    
+    .case-title {
+      font-size: 0.91rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-left: 3px solid var(--red);
+      padding-left: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .case-description {
+      font-size: 0.78rem;
+      color: #555;
+      margin-bottom: 0.75rem;
+    }
+    
+    .case-info {
+      margin-bottom: 0.75rem;
+    }
+    
+    .info-row {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #333;
+      min-width: 52px;
+      flex-shrink: 0;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .info-value {
+      color: #555;
+    }
+    
+    .sla-badge {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      padding: 0.125rem 0.375rem;
+      border-radius: 4px;
+      font-size: 0.70rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .systems-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .system-tag {
+      background: #EEEEEE;
+      color: #333333;
+      border: 1px solid #D5D5D5;
+      padding: 0.125rem 0.375rem;
+      border-radius: 4px;
+      font-size: 0.67rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .email-btn {
+      display: inline-block;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      padding: 0.375rem 0.625rem;
+      border-radius: 4px;
+      font-size: 0.70rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .email-btn:hover {
+      background: #d4e3f7;
+    }
+    
+    .escalation-box {
+      background: var(--amber-bg);
+      border-left: 3px solid var(--amber);
+      border-top: 1px solid var(--amber-border);
+      border-right: 1px solid var(--amber-border);
+      border-bottom: 1px solid var(--amber-border);
+      border-radius: 0 4px 4px 0;
+      padding: 0.5rem;
+      font-size: 0.75rem;
+      color: #5a3800;
+    }
+    
+    .escalation-label {
+      font-weight: 900;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    /* Footer */
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 2px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .footer-left {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: bold;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+    }
+    
+    .footer-left strong {
+      color: var(--red);
+    }
+    
+    .footer-right {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    
+    /* No Results */
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      color: var(--muted);
+      font-style: italic;
+      display: none;
+    }
+    
+    .no-results.visible {
+      display: block;
+    }
+    
+    /* Print Styles */
+    @media print {
+      .sidebar, .landing-page, .search-section, .back-btn {
+        display: none !important;
+      }
+      .consulta-page.visible {
+        grid-template-columns: 1fr;
+      }
+      .section-container {
+        break-inside: avoid;
+      }
+      .case-card {
+        break-inside: avoid;
+      }
+    }
+    
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== LANDING PAGE ==================== -->
+  <div class="landing-page" id="landingPage">
+    <!-- Hero -->
+    <header class="hero-landing">
+      <div class="hero-bar"></div>
+      <div class="hero-pattern"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">Customer Experience Excellence · GMEX</div>
+        <h1 class="hero-title">
+          <span class="hero-title-how">How</span>
+          <span class="hero-title-doi">Do I?</span>
+        </h1>
+        <p class="hero-subtitle">Centro de consulta centralizada para vendedores: encuentra el proceso correcto, el equipo responsable, el sistema de soporte y el SLA de respuesta.</p>
+        
+        <div class="landing-search">
+          <div class="landing-search-box">
+            <input type="text" class="landing-search-input" id="landingSearchInput" placeholder="Buscar: hot shot, crédito, garantía, sourcing, contrato, factura..." onkeyup="handleLandingSearch(event)">
+            <button class="landing-search-btn" onclick="performLandingSearch()">Buscar</button>
+          </div>
+        </div>
+        
+        <div class="quick-searches">
+          
+    <button class="quick-search" onclick="quickSearch('Hot shot')">Hot shot</button>
+  
+    <button class="quick-search" onclick="quickSearch('Crédito')">Crédito</button>
+  
+    <button class="quick-search" onclick="quickSearch('Garantía')">Garantía</button>
+  
+    <button class="quick-search" onclick="quickSearch('Factura')">Factura</button>
+  
+    <button class="quick-search" onclick="quickSearch('PunchOut')">PunchOut</button>
+  
+    <button class="quick-search" onclick="quickSearch('Sourcing')">Sourcing</button>
+  
+    <button class="quick-search" onclick="quickSearch('Contrato')">Contrato</button>
+  
+    <button class="quick-search" onclick="quickSearch('SLA')">SLA</button>
+  
+        </div>
+        
+        <button class="cta-btn" onclick="goToConsulta('all')">Ver todas las rutas →</button>
+      </div>
+    </header>
+    
+    <!-- Quick Stats -->
+    <section class="quick-stats">
+      <div class="quick-stats-grid">
+        <div class="quick-stat-card">
+          <div class="quick-stat-icon">📂</div>
+          <div>
+            <div class="quick-stat-label">Secciones</div>
+            <div class="quick-stat-value">13</div>
+            <div class="quick-stat-desc">Categorías disponibles</div>
+          </div>
+        </div>
+        <div class="quick-stat-card">
+          <div class="quick-stat-icon">📄</div>
+          <div>
+            <div class="quick-stat-label">Casos</div>
+            <div class="quick-stat-value">52</div>
+            <div class="quick-stat-desc">Rutas documentadas</div>
+          </div>
+        </div>
+        <div class="quick-stat-card">
+          <div class="quick-stat-icon">⏱</div>
+          <div>
+            <div class="quick-stat-label">SLAs</div>
+            <div class="quick-stat-value">28</div>
+            <div class="quick-stat-desc">Tiempos definidos</div>
+          </div>
+        </div>
+        <div class="quick-stat-card">
+          <div class="quick-stat-icon">✉️</div>
+          <div>
+            <div class="quick-stat-label">Plantillas</div>
+            <div class="quick-stat-value">20</div>
+            <div class="quick-stat-desc">Correos listos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Trending Section -->
+    <section class="trending-section">
+      <div class="section-container-landing">
+        <div class="section-header-landing">
+          <div>
+            <div class="section-title-landing">🔥 Top 3 casos más consultados</div>
+            <p class="section-subtitle-landing">Los procesos que más buscan los vendedores esta semana</p>
+          </div>
+          <span class="section-link" onclick="goToConsulta('all')">Ver todos →</span>
+        </div>
+        
+        <div class="trending-grid">
+          
+    <button class="trending-card" onclick="goToConsulta('transportacion')">
+      <div class="trending-rank" style="background: linear-gradient(135deg, #fbbf24, #f97316); color: white">#1</div>
+      <div class="trending-badge" style="background: #f97316">🔥 Más popular</div>
+      <div class="trending-content">
+        <div class="trending-icon">🚚</div>
+        <div class="trending-info">
+          <h3 class="trending-title">Solicitud de Hot Shot</h3>
+          <p class="trending-category">Transportación</p>
+        </div>
+      </div>
+      <div class="trending-popularity">
+        <div class="popularity-header">
+          <span>Popularidad</span>
+          <span class="popularity-searches">245 búsquedas</span>
+        </div>
+        <div class="popularity-bar">
+          <div class="popularity-fill" style="width: 95%; background: linear-gradient(90deg, #f97316, #ef4444)"></div>
+        </div>
+      </div>
+      <div class="trending-footer">
+        <span class="trending-sla">⏱ SLA: <strong>Mismo día</strong></span>
+        <span class="trending-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="trending-card" onclick="goToConsulta('configuracion-cuenta')">
+      <div class="trending-rank" style="background: linear-gradient(135deg, #d1d5db, #9ca3af); color: #374151">#2</div>
+      <div class="trending-badge" style="background: #eab308">⚡ Frecuente</div>
+      <div class="trending-content">
+        <div class="trending-icon">💳</div>
+        <div class="trending-info">
+          <h3 class="trending-title">Solicitud de crédito</h3>
+          <p class="trending-category">Configuración de cuenta</p>
+        </div>
+      </div>
+      <div class="trending-popularity">
+        <div class="popularity-header">
+          <span>Popularidad</span>
+          <span class="popularity-searches">189 búsquedas</span>
+        </div>
+        <div class="popularity-bar">
+          <div class="popularity-fill" style="width: 82%; background: linear-gradient(90deg, #eab308, #f97316)"></div>
+        </div>
+      </div>
+      <div class="trending-footer">
+        <span class="trending-sla">⏱ SLA: <strong>10-16 horas</strong></span>
+        <span class="trending-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="trending-card" onclick="goToConsulta('garantias')">
+      <div class="trending-rank" style="background: linear-gradient(135deg, #d97706, #b45309); color: white">#3</div>
+      <div class="trending-badge" style="background: #22c55e">📈 Trending</div>
+      <div class="trending-content">
+        <div class="trending-icon">↩️</div>
+        <div class="trending-info">
+          <h3 class="trending-title">Garantías</h3>
+          <p class="trending-category">Garantías y devoluciones</p>
+        </div>
+      </div>
+      <div class="trending-popularity">
+        <div class="popularity-header">
+          <span>Popularidad</span>
+          <span class="popularity-searches">156 búsquedas</span>
+        </div>
+        <div class="popularity-bar">
+          <div class="popularity-fill" style="width: 75%; background: linear-gradient(90deg, #22c55e, #10b981)"></div>
+        </div>
+      </div>
+      <div class="trending-footer">
+        <span class="trending-sla">⏱ SLA: <strong>48 horas</strong></span>
+        <span class="trending-arrow">→</span>
+      </div>
+    </button>
+  
+        </div>
+        
+        <div class="top-categories-box">
+          <div class="top-categories-title">✨ Categorías más consultadas</div>
+          <div class="top-categories-grid">
+            
+    <button class="top-category" onclick="goToConsulta('transportacion')">
+      <div class="top-cat-icon">🚚</div>
+      <div class="top-cat-info">
+        <div class="top-cat-name">Transportación</div>
+        <div class="top-cat-bar-container">
+          <div class="top-cat-bar">
+            <div class="top-cat-fill" style="width: 28%; background: #f97316"></div>
+          </div>
+          <span class="top-cat-percent">28%</span>
+        </div>
+      </div>
+    </button>
+  
+    <button class="top-category" onclick="goToConsulta('configuracion-cuenta')">
+      <div class="top-cat-icon">🏢</div>
+      <div class="top-cat-info">
+        <div class="top-cat-name">Config. cuenta</div>
+        <div class="top-cat-bar-container">
+          <div class="top-cat-bar">
+            <div class="top-cat-fill" style="width: 22%; background: #ef4444"></div>
+          </div>
+          <span class="top-cat-percent">22%</span>
+        </div>
+      </div>
+    </button>
+  
+    <button class="top-category" onclick="goToConsulta('facturacion')">
+      <div class="top-cat-icon">🧾</div>
+      <div class="top-cat-info">
+        <div class="top-cat-name">Facturación</div>
+        <div class="top-cat-bar-container">
+          <div class="top-cat-bar">
+            <div class="top-cat-fill" style="width: 18%; background: #f59e0b"></div>
+          </div>
+          <span class="top-cat-percent">18%</span>
+        </div>
+      </div>
+    </button>
+  
+    <button class="top-category" onclick="goToConsulta('garantias')">
+      <div class="top-cat-icon">↩️</div>
+      <div class="top-cat-info">
+        <div class="top-cat-name">Garantías</div>
+        <div class="top-cat-bar-container">
+          <div class="top-cat-bar">
+            <div class="top-cat-fill" style="width: 15%; background: #a855f7"></div>
+          </div>
+          <span class="top-cat-percent">15%</span>
+        </div>
+      </div>
+    </button>
+  
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="categories-section">
+      <div class="section-container-landing">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div class="section-title-landing" style="justify-content: center;">Explora por categoría</div>
+          <p class="section-subtitle-landing">Selecciona una sección para ver todos los procesos disponibles</p>
+        </div>
+        
+        <div class="categories-grid">
+          
+    <button class="category-card" onclick="goToConsulta('configuracion-cuenta')">
+      <div class="category-icon">🏢</div>
+      <h3 class="category-title">Configuración de cuenta</h3>
+      <p class="category-desc">Altas, cambios de nombre, crédito y mantenimiento</p>
+      <div class="category-footer">
+        <span class="category-cases">7 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('transportacion')">
+      <div class="category-icon">🚚</div>
+      <h3 class="category-title">Transportación</h3>
+      <p class="category-desc">Hot shots, transporte especial y recolecciones</p>
+      <div class="category-footer">
+        <span class="category-cases">4 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('facturacion')">
+      <div class="category-icon">🧾</div>
+      <h3 class="category-title">Facturación</h3>
+      <p class="category-desc">Refacturaciones, notas de crédito y datos fiscales</p>
+      <div class="category-footer">
+        <span class="category-cases">5 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('cotizacion-precios')">
+      <div class="category-icon">💲</div>
+      <h3 class="category-title">Cotización / Precios</h3>
+      <p class="category-desc">Cotizaciones estratégicas y precios competitivos</p>
+      <div class="category-footer">
+        <span class="category-cases">6 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('colocacion')">
+      <div class="category-icon">📋</div>
+      <h3 class="category-title">Colocación de pedidos</h3>
+      <p class="category-desc">Pedidos con y sin seguimiento del cliente</p>
+      <div class="category-footer">
+        <span class="category-cases">3 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('seguimiento')">
+      <div class="category-icon">📦</div>
+      <h3 class="category-title">Seguimiento de pedido</h3>
+      <p class="category-desc">Expeditación, cartas de proveedor y folios</p>
+      <div class="category-footer">
+        <span class="category-cases">4 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('sourcing')">
+      <div class="category-icon">🔍</div>
+      <h3 class="category-title">Sourcing / MSM</h3>
+      <p class="category-desc">Cotizaciones urgentes y mejoras de precio</p>
+      <div class="category-footer">
+        <span class="category-cases">5 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('seleccion-producto')">
+      <div class="category-icon">🧩</div>
+      <h3 class="category-title">Selección de producto</h3>
+      <p class="category-desc">País de origen, cruces y certificados</p>
+      <div class="category-footer">
+        <span class="category-cases">4 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('clpm')">
+      <div class="category-icon">📝</div>
+      <h3 class="category-title">CLPM</h3>
+      <p class="category-desc">Contratos, licitaciones y análisis financiero</p>
+      <div class="category-footer">
+        <span class="category-cases">5 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('garantias')">
+      <div class="category-icon">↩</div>
+      <h3 class="category-title">Garantías y devoluciones</h3>
+      <p class="category-desc">Recolecciones, devoluciones y garantías</p>
+      <div class="category-footer">
+        <span class="category-cases">4 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('ecommerce')">
+      <div class="category-icon">🌐</div>
+      <h3 class="category-title">Ecommerce</h3>
+      <p class="category-desc">ePro, PunchOut, micrositios y catálogos</p>
+      <div class="category-footer">
+        <span class="category-cases">6 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+    <button class="category-card" onclick="goToConsulta('keepstock')">
+      <div class="category-icon">📊</div>
+      <h3 class="category-title">Keepstock</h3>
+      <p class="category-desc">Soluciones de inventario gestionado</p>
+      <div class="category-footer">
+        <span class="category-cases">3 casos</span>
+        <span class="category-arrow">→</span>
+      </div>
+    </button>
+  
+        </div>
+      </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 class="feature-title">Búsqueda instantánea</h3>
+          <p class="feature-desc">Encuentra cualquier proceso en segundos con nuestro buscador inteligente</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3 class="feature-title">Equipos de soporte</h3>
+          <p class="feature-desc">Contactos directos y plantillas de correo listas para enviar</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3 class="feature-title">SLAs claros</h3>
+          <p class="feature-desc">Tiempos de respuesta definidos para cada tipo de solicitud</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Landing Footer -->
+    <footer class="landing-footer">
+      <div class="landing-footer-content">
+        <div class="landing-footer-brand">
+          <div class="footer-bar"></div>
+          <div>
+            <div class="footer-brand-label">Desarrollado por</div>
+            <div class="footer-brand-name">Customer Experience Excellence</div>
+          </div>
+        </div>
+        <div class="landing-footer-info">
+          <strong>GMEX</strong> · Versión piloto 2.0<br>
+          Centraliza rutas, sistemas, correos y SLAs
+        </div>
+      </div>
+    </footer>
+  </div>
+  
+  <!-- ==================== CONSULTA PAGE ==================== -->
+  <div class="consulta-page" id="consultaPage">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-bar"></div>
+      <div class="sidebar-brand">
+        <div class="sidebar-eyebrow">Customer Experience Excellence</div>
+        <div class="sidebar-title">
+          <span>How</span>
+          <span>Do I?</span>
+        </div>
+        <p class="sidebar-desc">Centro de consulta centralizada para vendedores: procesos, sistemas, equipos de soporte y SLAs.</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">Secciones</div>
+        <a href="#top" class="nav-item" data-nav="all" onclick="filterBySection('all'); return false;">◆ Todas las secciones</a>
+        
+    <a href="#configuracion-cuenta" class="nav-item" data-nav="configuracion-cuenta" onclick="filterBySection('configuracion-cuenta'); return false;">🏢 Configuración de cuenta</a>
+  
+    <a href="#transportacion" class="nav-item" data-nav="transportacion" onclick="filterBySection('transportacion'); return false;">🚚 Transportación</a>
+  
+    <a href="#facturacion" class="nav-item" data-nav="facturacion" onclick="filterBySection('facturacion'); return false;">🧾 Facturación</a>
+  
+    <a href="#cotizacion-precios" class="nav-item" data-nav="cotizacion-precios" onclick="filterBySection('cotizacion-precios'); return false;">💲 Cotización / Precios</a>
+  
+    <a href="#colocacion" class="nav-item" data-nav="colocacion" onclick="filterBySection('colocacion'); return false;">📋 Colocación de pedidos</a>
+  
+    <a href="#seguimiento" class="nav-item" data-nav="seguimiento" onclick="filterBySection('seguimiento'); return false;">📦 Seguimiento de pedido</a>
+  
+    <a href="#sourcing" class="nav-item" data-nav="sourcing" onclick="filterBySection('sourcing'); return false;">🔍 Sourcing / MSM</a>
+  
+    <a href="#seleccion-producto" class="nav-item" data-nav="seleccion-producto" onclick="filterBySection('seleccion-producto'); return false;">🧩 Selección de producto</a>
+  
+    <a href="#clpm" class="nav-item" data-nav="clpm" onclick="filterBySection('clpm'); return false;">📝 CLPM</a>
+  
+    <a href="#garantias" class="nav-item" data-nav="garantias" onclick="filterBySection('garantias'); return false;">↩ Garantías y devoluciones</a>
+  
+    <a href="#ecommerce" class="nav-item" data-nav="ecommerce" onclick="filterBySection('ecommerce'); return false;">🌐 Ecommerce</a>
+  
+    <a href="#keepstock" class="nav-item" data-nav="keepstock" onclick="filterBySection('keepstock'); return false;">📊 Keepstock</a>
+  
+      </nav>
+      <div class="sidebar-footer">
+        <p>Powered by<br><strong>Customer Experience Excellence</strong><br>GMEX · Versión piloto 2025</p>
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main" id="top">
+      <!-- Back Button -->
+      <button class="back-btn" onclick="goToLanding()">← 🏠 Volver al inicio</button>
+      
+      <!-- Mobile Header -->
+      <div class="mobile-header">
+        <div class="sidebar-eyebrow">Customer Experience Excellence</div>
+        <div class="sidebar-title">
+          <span>How</span>
+          <span>Do I?</span>
+        </div>
+      </div>
+      
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-header">
+          <div>
+            <h1 class="hero-title-consulta">Consulta centralizada para vendedores</h1>
+            <p class="hero-subtitle-consulta">Encuentra el proceso correcto, el equipo responsable, el sistema de soporte y el SLA de respuesta.</p>
+          </div>
+          <span class="version-badge">Versión piloto 2.0</span>
+        </div>
+      </div>
+      
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-container">
+          <input type="text" class="search-input" id="searchInput" placeholder="Buscar: hot shot, crédito, garantía, sourcing, contrato, factura..." onkeyup="handleSearch(event)">
+          <button class="search-btn" onclick="performSearch()">Buscar</button>
+          <button class="clear-btn" onclick="clearFilters()">Limpiar</button>
+        </div>
+        <div class="filter-chips">
+          <button class="filter-chip active" data-filter="all" onclick="filterBySection('all')">Todo</button><button class="filter-chip" data-filter="configuracion-cuenta" onclick="filterBySection('configuracion-cuenta')">Config. cuenta</button><button class="filter-chip" data-filter="transportacion" onclick="filterBySection('transportacion')">Transportación</button><button class="filter-chip" data-filter="facturacion" onclick="filterBySection('facturacion')">Facturación</button><button class="filter-chip" data-filter="cotizacion-precios" onclick="filterBySection('cotizacion-precios')">Cotización</button><button class="filter-chip" data-filter="colocacion" onclick="filterBySection('colocacion')">Colocación</button><button class="filter-chip" data-filter="seguimiento" onclick="filterBySection('seguimiento')">Seguimiento</button><button class="filter-chip" data-filter="sourcing" onclick="filterBySection('sourcing')">Sourcing / MSM</button><button class="filter-chip" data-filter="seleccion-producto" onclick="filterBySection('seleccion-producto')">Selección</button><button class="filter-chip" data-filter="clpm" onclick="filterBySection('clpm')">CLPM</button><button class="filter-chip" data-filter="garantias" onclick="filterBySection('garantias')">Garantías</button><button class="filter-chip" data-filter="ecommerce" onclick="filterBySection('ecommerce')">Ecommerce</button><button class="filter-chip" data-filter="keepstock" onclick="filterBySection('keepstock')">Keepstock</button>
+        </div>
+        <div class="results-count" id="resultsCount">Mostrando todos los resultados (56 casos)</div>
+      </div>
+      
+      <!-- Stats -->
+      <div class="stats-grid">
+        
+    <div class="stat-card">
+      <div class="stat-icon">📂</div>
+      <div class="stat-content">
+        <div class="stat-label">Secciones</div>
+        <div class="stat-value">13</div>
+        <div class="stat-description">Categorías</div>
+      </div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-icon">🗂</div>
+      <div class="stat-content">
+        <div class="stat-label">Rutas / casos</div>
+        <div class="stat-value">52</div>
+        <div class="stat-description">Entradas disponibles</div>
+      </div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-icon">⏱</div>
+      <div class="stat-content">
+        <div class="stat-label">SLAs definidos</div>
+        <div class="stat-value">28</div>
+        <div class="stat-description">Con tiempo comprometido</div>
+      </div>
+    </div>
+  
+    <div class="stat-card">
+      <div class="stat-icon">✉️</div>
+      <div class="stat-content">
+        <div class="stat-label">Plantillas</div>
+        <div class="stat-value">20</div>
+        <div class="stat-description">Correos listos para enviar</div>
+      </div>
+    </div>
+  
+      </div>
+      
+      <!-- No Results Message -->
+      <div class="no-results" id="noResults">
+        No se encontraron resultados. Intenta con otra búsqueda o limpia los filtros.
+      </div>
+      
+      <!-- Sections -->
+      
+    <section id="configuracion-cuenta" class="section-container" data-section="configuracion-cuenta">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🏢 Configuración de cuenta</h2>
+          <p class="section-subtitle">Altas, cambios de nombre, crédito, documentación y mantenimiento administrativo de cuentas.</p>
+        </div>
+        <span class="cases-badge">7 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="configuracion-cuenta" data-searchable="nueva cuenta / cambio de nombre nueva cuenta para nuevas entidades o cambio de nombre cuando el propietario sigue siendo el mismo. crear folio en fuerza grainger. especialistas de credito. 24 horas fuerza grainger usar sos si ya se agoto el proceso normal y existe riesgo al servicio o a la relacion con el cliente.">
+            <h3 class="case-title">Nueva cuenta / Cambio de nombre</h3>
+            <p class="case-description">Nueva cuenta para nuevas entidades o cambio de nombre cuando el propietario sigue siendo el mismo.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Crear folio en Fuerza Grainger.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Especialistas de crédito.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">24 horas</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Fuerza Grainger</span>
+            </div>
+            <a href="mailto:?subject=Solicitud%20Nueva%20Cuenta%20%2F%20Cambio%20de%20Nombre&body=Hola equipo,%0A%0ASolicito apoyo para:%0A[ ] Nueva cuenta%0A[ ] Cambio de nombre%0A%0ANombre del cliente:%0ARazón social:%0ARFC:%0ANúm. cuenta actual (si aplica):%0AMotivo del cambio:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> Usar SOS si ya se agotó el proceso normal y existe riesgo al servicio o a la relación con el cliente.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="configuracion-cuenta" data-searchable="solicitud de credito asignacion o ampliacion de linea de credito. express: hasta $10,000 mxn · tradicional: mayor $10,000 mxn · clonacion: filiales con linea establecida. contactar especialistas de credito. para extension de dias, coordinar con nam para crear folio en fuerza grainger. servicios financieros / credito. express: 10h · tradicional: 16h · clonacion: 16h fuerza grainger si el caso detiene pedidos, evaluar escalamiento en sos.">
+            <h3 class="case-title">Solicitud de crédito</h3>
+            <p class="case-description">Asignación o ampliación de línea de crédito. Express: hasta $10,000 MXN · Tradicional: mayor $10,000 MXN · Clonación: filiales con línea establecida.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar especialistas de crédito. Para extensión de días, coordinar con NAM para crear folio en Fuerza Grainger.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Servicios Financieros / Crédito.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Express: 10h · Tradicional: 16h · Clonación: 16h</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Fuerza Grainger</span>
+            </div>
+            <a href="mailto:?subject=Solicitud%20de%20Cr%C3%A9dito%20-%20%5BNombre%20Cliente%5D&body=Hola equipo de Crédito,%0A%0ATipo de solicitud:%0A[ ] Crédito Express (hasta $10,000 MXN)%0A[ ] Crédito Tradicional (mayor $10,000 MXN)%0A[ ] Crédito Clonación (filial)%0A%0ANúm. cuenta:%0ANombre del cliente:%0AMonto solicitado:%0AJustificación:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> Si el caso detiene pedidos, evaluar escalamiento en SOS.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="configuracion-cuenta" data-searchable="documentacion / evaluacion del cliente alta de proveedor en portal, encuestas, nda, codigo de etica u otros documentos firmados. ingresar solicitud en yes desk. contactar especialista de calidad. servicios financieros / calidad. 4h o 16h segun tipo yes desk sos para casos criticos fuera del flujo normal.">
+            <h3 class="case-title">Documentación / evaluación del cliente</h3>
+            <p class="case-description">Alta de proveedor en portal, encuestas, NDA, código de ética u otros documentos firmados.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Ingresar solicitud en Yes Desk. Contactar especialista de calidad.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Servicios Financieros / Calidad.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">4h o 16h según tipo</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Yes Desk</span>
+            </div>
+            <a href="mailto:?subject=Documentaci%C3%B3n%20%2F%20Evaluaci%C3%B3n%20de%20Cliente&body=Hola equipo,%0A%0ATipo de documento requerido:%0A[ ] Alta de proveedor%0A[ ] NDA%0A[ ] Código de ética%0A[ ] Otro: ____%0A%0ANombre del cliente:%0ANúm. cuenta:%0AUrgencia:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para casos críticos fuera del flujo normal.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="configuracion-cuenta" data-searchable="renovacion o modificacion de contrato actualizar clausulas, adendums o beneficios en contratos existentes. validar requisitos y levantar folio en vision3x. contactar equipo clpm. clpm / calidad / servicios financieros. 3 – 4 semanas vision3x clpm usar sos si aplica y el caso es critico.">
+            <h3 class="case-title">Renovación o modificación de contrato</h3>
+            <p class="case-description">Actualizar cláusulas, adéndums o beneficios en contratos existentes.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Validar requisitos y levantar folio en Vision3X. Contactar equipo CLPM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">CLPM / Calidad / Servicios Financieros.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">3 – 4 semanas</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Vision3X</span><span class="system-tag">CLPM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> Usar SOS si aplica y el caso es crítico.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="configuracion-cuenta" data-searchable="cambio de condiciones de pago cambios en condiciones de pago de clientes actuales. generar folio en fuerza grainger con apoyo del nam. nam / credito. 16 horas fuerza grainger sos si hay urgencia critica que bloquea operacion.">
+            <h3 class="case-title">Cambio de condiciones de pago</h3>
+            <p class="case-description">Cambios en condiciones de pago de clientes actuales.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Generar folio en Fuerza Grainger con apoyo del NAM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">NAM / Crédito.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">16 horas</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Fuerza Grainger</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay urgencia crítica que bloquea operación.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="configuracion-cuenta" data-searchable="transferencia de cuenta cambio de propietario de cuenta; proceso diferente al cambio de nombre. canalizar con credito y servicios financieros. servicios financieros / credito. proceso estandar fuerza grainger sos si hay riesgo a la relacion comercial.">
+            <h3 class="case-title">Transferencia de cuenta</h3>
+            <p class="case-description">Cambio de propietario de cuenta; proceso diferente al cambio de nombre.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Canalizar con Crédito y Servicios Financieros.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Servicios Financieros / Crédito.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Fuerza Grainger</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay riesgo a la relación comercial.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="configuracion-cuenta" data-searchable="actualizacion direccion punchout clientes punchout que necesitan actualizar su direccion (shipto) para envios o facturas. contactar al equipo de soporte ecommerce. soporte ecommerce. proceso estandar soporte ecommerce sos si el cliente esta bloqueado operativamente.">
+            <h3 class="case-title">Actualización dirección PunchOut</h3>
+            <p class="case-description">Clientes PunchOut que necesitan actualizar su dirección (ShipTo) para envíos o facturas.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar al equipo de Soporte Ecommerce.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Soporte Ecommerce.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Soporte Ecommerce</span>
+            </div>
+            <a href="mailto:epromx@grainger.com?subject=Actualizaci%C3%B3n%20Direcci%C3%B3n%20PunchOut&body=Hola equipo Ecommerce,%0A%0ASolicito actualización de dirección ShipTo para cliente PunchOut.%0A%0ANombre del cliente:%0ANúm. cuenta:%0ADirección actual:%0ADirección nueva:%0A%0AGracias." class="email-btn">📧 Abrir plantilla (epromx@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el cliente está bloqueado operativamente.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="transportacion" class="section-container" data-section="transportacion">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🚚 Transportación</h2>
+          <p class="section-subtitle">Hot shots, transporte no estándar, recolecciones y tiempos de tránsito excedidos.</p>
+        </div>
+        <span class="cases-badge">4 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="transportacion" data-searchable="solicitud de hot shot entrega urgente el mismo dia en area metropolitana desde master branch (monterrey, el salto, cdmx). antes de la 1:00 pm · validacion por operaciones · entrega antes de 7:00 pm. clientes top 100: hasta 2 hot shots gratuitos al mes. seguir el proceso hot shot establecido. si excede tiempo de respuesta, subir folio sos. logistica / sos. mismo dia (antes 7:00 pm) sos subir folio sos si no hay respuesta en tiempo acordado.">
+            <h3 class="case-title">Solicitud de Hot Shot</h3>
+            <p class="case-description">Entrega urgente el mismo día en área metropolitana desde Master Branch (Monterrey, El Salto, CDMX). Antes de la 1:00 pm · Validación por operaciones · Entrega antes de 7:00 pm. Clientes Top 100: hasta 2 Hot Shots gratuitos al mes.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Seguir el proceso Hot Shot establecido. Si excede tiempo de respuesta, subir folio SOS.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Logística / SOS.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Mismo día (antes 7:00 pm)</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">SOS</span>
+            </div>
+            <a href="mailto:?subject=Solicitud%20Hot%20Shot%20-%20%5BNombre%20Cliente%5D&body=Hola equipo de Logística,%0A%0ASolicito un Hot Shot con los siguientes datos:%0A%0ACliente:%0ANúm. cuenta:%0APedido #:%0AProducto(s):%0ADirección de entrega:%0AHora máxima de entrega:%0AJustificación de urgencia:%0A%0AConfirmó que la solicitud es antes de 1:00 pm.%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> Subir folio SOS si no hay respuesta en tiempo acordado.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="transportacion" data-searchable="requisito de transporte no estandar cliente solicita un transportista especifico o una hora preferida del dia para la entrega. realizar la solicitud en yes desk. logistica / yes desk. proceso estandar yes desk sos si afecta operacion critica del cliente.">
+            <h3 class="case-title">Requisito de transporte no estándar</h3>
+            <p class="case-description">Cliente solicita un transportista específico o una hora preferida del día para la entrega.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Realizar la solicitud en Yes Desk.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Logística / Yes Desk.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Yes Desk</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si afecta operación crítica del cliente.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="transportacion" data-searchable="recoleccion de productos (spc) seguimiento a la conclusion del proceso de recoleccion a partir de la asignacion del spc. cliente reporta mala experiencia con transportista. levantar folio spc detallando la situacion. si excede 8 dias, subir folio sos. spc / logistica. proceso estandar · sos si +8 dias spc sos sos si excede 8 dias o caso es critico.">
+            <h3 class="case-title">Recolección de productos (SPC)</h3>
+            <p class="case-description">Seguimiento a la conclusión del proceso de recolección a partir de la asignación del SPC. Cliente reporta mala experiencia con transportista.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Levantar folio SPC detallando la situación. Si excede 8 días, subir folio SOS.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">SPC / Logística.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar · SOS si +8 días</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">SPC</span><span class="system-tag">SOS</span>
+            </div>
+            <a href="mailto:?subject=Recolecci%C3%B3n%20de%20Productos%20-%20%5BNombre%20Cliente%5D&body=Hola equipo SPC,%0A%0ASolicito apoyo para recolección de producto:%0A%0ACliente:%0ANúm. cuenta:%0APedido #:%0AProducto(s) a recoger:%0ADirección de recolección:%0AMotivo:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si excede 8 días o caso es crítico.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="transportacion" data-searchable="tiempo de transito excedido confirmar estatus y asegurar la ejecucion del traslado de materiales entre sucursales a partir de un delivery embarcado. revisar estatus en go2c en cuanto se exceda el tiempo de transito confirmado. subir sos si aplica. logistica / go2c / sos. desde exceso de tiempo de transito go2c sos subir sos inmediatamente si hay riesgo al cliente.">
+            <h3 class="case-title">Tiempo de tránsito excedido</h3>
+            <p class="case-description">Confirmar estatus y asegurar la ejecución del traslado de materiales entre sucursales a partir de un delivery embarcado.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Revisar estatus en GO2C en cuanto se exceda el tiempo de tránsito confirmado. Subir SOS si aplica.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Logística / GO2C / SOS.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Desde exceso de tiempo de tránsito</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">GO2C</span><span class="system-tag">SOS</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> Subir SOS inmediatamente si hay riesgo al cliente.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="facturacion" class="section-container" data-section="facturacion">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧾 Facturación</h2>
+          <p class="section-subtitle">Refacturaciones, notas de crédito/cargo, corrección de datos fiscales, retención de crédito y complementos.</p>
+        </div>
+        <span class="cases-badge">5 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="facturacion" data-searchable="actualizacion de datos fiscales contactar al equipo de facturacion para verificar si los datos maestros estan alineados con el estado ante la autoridad fiscal. proporcionar rfc y razon social. acercarse con el departamento de facturacion proporcionando rfc y razon social. facturacion. proceso estandar spc sos para casos criticos no resueltos.">
+            <h3 class="case-title">Actualización de datos fiscales</h3>
+            <p class="case-description">Contactar al equipo de facturación para verificar si los datos maestros están alineados con el estado ante la autoridad fiscal. Proporcionar RFC y razón social.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Acercarse con el departamento de Facturación proporcionando RFC y razón social.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Facturación.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">SPC</span>
+            </div>
+            <a href="mailto:facturacion@grainger.com?subject=Actualizaci%C3%B3n%20Datos%20Fiscales%20-%20%5BNombre%20Cliente%5D&body=Hola equipo de Facturación,%0A%0ASolicito actualización de datos fiscales:%0A%0ANombre del cliente:%0ANúm. cuenta:%0ARFC actual:%0ARazón social actual:%0ARFC nuevo:%0ARazón social nueva:%0ADocumento de soporte (adjunto):%0A%0AGracias." class="email-btn">📧 Abrir plantilla (facturacion@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para casos críticos no resueltos.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="facturacion" data-searchable="actualizacion contacto cuentas por pagar cambio de contacto de cuentas por pagar en la cuenta del cliente. enviar solicitud al correo: facturacion@grainger.com. acercarse al equipo de cuentas por pagar. facturacion / cuentas por pagar. proceso estandar facturacion sos si hay bloqueo operativo.">
+            <h3 class="case-title">Actualización contacto cuentas por pagar</h3>
+            <p class="case-description">Cambio de contacto de cuentas por pagar en la cuenta del cliente.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Enviar solicitud al correo: facturacion@grainger.com. Acercarse al equipo de Cuentas por Pagar.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Facturación / Cuentas por Pagar.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Facturación</span>
+            </div>
+            <a href="mailto:facturacion@grainger.com?subject=Actualizaci%C3%B3n%20Contacto%20Cuentas%20por%20Pagar&body=Hola equipo,%0A%0ASolicito actualización del contacto de cuentas por pagar:%0A%0ANombre del cliente:%0ANúm. cuenta:%0AContacto anterior:%0AContacto nuevo:%0ACorreo nuevo:%0ATeléfono nuevo:%0A%0AGracias." class="email-btn">📧 Abrir plantilla (facturacion@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay bloqueo operativo.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="facturacion" data-searchable="liberacion / aumento de linea de credito (retencion) cuando un cliente llega a su linea de credito puede ser puesto en retencion. para liberar o aumentar el limite, se debe revisar su cuenta con credito y cobranza. contactar al equipo de credito y cobranza para soporte. vendedor puede acercarse directamente. credito / cobranza. proceso estandar credito cobranza sos si la retencion detiene pedidos criticos.">
+            <h3 class="case-title">Liberación / aumento de línea de crédito (retención)</h3>
+            <p class="case-description">Cuando un cliente llega a su línea de crédito puede ser puesto en retención. Para liberar o aumentar el límite, se debe revisar su cuenta con Crédito y Cobranza.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar al equipo de Crédito y Cobranza para soporte. Vendedor puede acercarse directamente.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Crédito / Cobranza.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Crédito</span><span class="system-tag">Cobranza</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si la retención detiene pedidos críticos.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="facturacion" data-searchable="refacturacion / nota de credito / nota de cargo correccion de datos fiscales, ajuste contable a favor del cliente o cobro adicional por servicios. crear folio spc para validar caso y politica correspondiente. spc / facturacion. 48 horas para atender folio spc sos para casos criticos no resueltos.">
+            <h3 class="case-title">Refacturación / Nota de crédito / Nota de cargo</h3>
+            <p class="case-description">Corrección de datos fiscales, ajuste contable a favor del cliente o cobro adicional por servicios.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Crear folio SPC para validar caso y política correspondiente.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">SPC / Facturación.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">48 horas para atender folio</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">SPC</span>
+            </div>
+            <a href="mailto:facturacion@grainger.com?subject=Solicitud%20Refacturaci%C3%B3n%20%2F%20Nota%20-%20%5BNombre%20Cliente%5D&body=Hola equipo de Facturación,%0A%0ATipo de solicitud:%0A[ ] Refacturación%0A[ ] Nota de crédito%0A[ ] Nota de cargo%0A%0ANombre del cliente:%0ANúm. cuenta:%0AFolio de factura:%0AMotivo:%0AMonto:%0A%0AGracias." class="email-btn">📧 Abrir plantilla (facturacion@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para casos críticos no resueltos.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="facturacion" data-searchable="complemento de pago generacion de complemento de pago para facturas liquidadas. solicitar a facturacion con referencia de pago. facturacion. 48 horas yes desk sos para casos con urgencia fiscal.">
+            <h3 class="case-title">Complemento de pago</h3>
+            <p class="case-description">Generación de complemento de pago para facturas liquidadas.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Solicitar a Facturación con referencia de pago.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Facturación.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">48 horas</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Yes Desk</span>
+            </div>
+            <a href="mailto:facturacion@grainger.com?subject=Complemento%20de%20Pago%20-%20%5BNombre%20Cliente%5D&body=Hola equipo de Facturación,%0A%0ASolicito complemento de pago:%0A%0ANombre del cliente:%0ANúm. cuenta:%0AFactura #:%0AReferencia de pago:%0AFecha de pago:%0AMonto pagado:%0A%0AGracias." class="email-btn">📧 Abrir plantilla (facturacion@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para casos con urgencia fiscal.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="cotizacion-precios" class="section-container" data-section="cotizacion-precios">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">💲 Cotización / Precios</h2>
+          <p class="section-subtitle">Cotizaciones estratégicas, proyectos de alto valor, precios competitivos y mejoras de precio vía sourcing.</p>
+        </div>
+        <span class="cases-badge">6 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="cotizacion-precios" data-searchable="proyectos de cotizaciones estrategicas cliente solicita lineas de cotizacion estrategica. contactar al equipo pricing execution. pricing execution. proceso estandar pricing execution sos para riesgo critico.">
+            <h3 class="case-title">Proyectos de cotizaciones estratégicas</h3>
+            <p class="case-description">Cliente solicita líneas de cotización estratégica.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar al equipo Pricing Execution.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Pricing Execution.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Pricing Execution</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para riesgo crítico.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="cotizacion-precios" data-searchable="proyectos +100 lineas / $1m+ proyecto de mas de 100 lineas y valor igual o mayor a $1,000,000 mxn. clpm puede agregar valor al generar un cpt y validar la viabilidad financiera. generar folio en vision3x, contactar clpm y crear folio en flux. clpm / pricing. proceso estandar vision3x clpm flux sos si existe impacto urgente no atendido.">
+            <h3 class="case-title">Proyectos +100 líneas / $1M+</h3>
+            <p class="case-description">Proyecto de más de 100 líneas y valor igual o mayor a $1,000,000 MXN. CLPM puede agregar valor al generar un CPT y validar la viabilidad financiera.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Generar folio en Vision3X, contactar CLPM y crear folio en Flux.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">CLPM / Pricing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Vision3X</span><span class="system-tag">CLPM</span><span class="system-tag">Flux</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si existe impacto urgente no atendido.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="cotizacion-precios" data-searchable="precios competitivos identificar oportunidad para mejorar precios y ser mas competitivo. contactar al equipo de estrategia de precios para desarrollar el proyecto. contactar al equipo de estrategia de precios. estrategia de precios. proceso estandar estrategia de precios sos solo para casos criticos.">
+            <h3 class="case-title">Precios competitivos</h3>
+            <p class="case-description">Identificar oportunidad para mejorar precios y ser más competitivo. Contactar al equipo de Estrategia de Precios para desarrollar el proyecto.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar al equipo de Estrategia de Precios.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Estrategia de Precios.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Estrategia de Precios</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS solo para casos críticos.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="cotizacion-precios" data-searchable="descuentos en productos descontinuados si no se identifica un descuento en el sitio de un producto descontinuado, contactar al equipo de estrategia de precios para revision. contactar al equipo de estrategia de precios. estrategia de precios. proceso estandar estrategia de precios sos si hay urgencia comercial mayor.">
+            <h3 class="case-title">Descuentos en productos descontinuados</h3>
+            <p class="case-description">Si no se identifica un descuento en el sitio de un producto descontinuado, contactar al equipo de Estrategia de Precios para revisión.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar al equipo de Estrategia de Precios.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Estrategia de Precios.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Estrategia de Precios</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay urgencia comercial mayor.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="cotizacion-precios" data-searchable="descuentos para proyectos de alto valor descuentos en costos para proyectos de alto valor. consultar slas del proceso. crear folio en flux. contactar al equipo de sourcing para soporte. pricing / sourcing. consultar slas flux flux sos si rebasa tiempos y hay impacto comercial.">
+            <h3 class="case-title">Descuentos para proyectos de alto valor</h3>
+            <p class="case-description">Descuentos en costos para proyectos de alto valor. Consultar SLAs del proceso.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Crear folio en Flux. Contactar al equipo de Sourcing para soporte.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Pricing / Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Consultar SLAs Flux</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Flux</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si rebasa tiempos y hay impacto comercial.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="cotizacion-precios" data-searchable="mejora de precio via sourcing ajustar precios para competir con otros proveedores o mejorar condiciones comerciales. contactar sourcing y generar folio en solicitudes msm. sourcing. 2 dias habiles sourcing solicitudes msm sos si se excede el sla.">
+            <h3 class="case-title">Mejora de precio vía sourcing</h3>
+            <p class="case-description">Ajustar precios para competir con otros proveedores o mejorar condiciones comerciales.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar Sourcing y generar folio en solicitudes MSM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">2 días hábiles</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Sourcing</span><span class="system-tag">Solicitudes MSM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si se excede el SLA.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="colocacion" class="section-container" data-section="colocacion">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📋 Colocación de pedidos</h2>
+          <p class="section-subtitle">Colocación con y sin seguimiento del cliente, vía Sourcing, SAC o Seller Support.</p>
+        </div>
+        <span class="cases-badge">3 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="colocacion" data-searchable="colocacion con seguimiento del cliente el vendedor solicita al equipo de servicio al cliente (sac) una colocacion donde el cliente puede estar brindando seguimiento al pedido. solicitar a sac incluyendo al cliente en los correos de seguimiento. servicio al cliente (sac). proceso estandar sac sos si el pedido es critico y no hay respuesta.">
+            <h3 class="case-title">Colocación CON seguimiento del cliente</h3>
+            <p class="case-description">El vendedor solicita al equipo de Servicio al Cliente (SAC) una colocación donde el cliente puede estar brindando seguimiento al pedido.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Solicitar a SAC incluyendo al cliente en los correos de seguimiento.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Servicio al Cliente (SAC).</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">SAC</span>
+            </div>
+            <a href="mailto:?subject=Solicitud%20Colocaci%C3%B3n%20CON%20Seguimiento%20Cliente&body=Hola equipo SAC,%0A%0ASolicito colocación CON seguimiento del cliente:%0A%0ANombre del cliente:%0ANúm. cuenta:%0AContacto del cliente a incluir:%0ACorreo del cliente:%0ALista de productos (adjunto):%0AFecha requerida:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el pedido es crítico y no hay respuesta.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="colocacion" data-searchable="colocacion sin seguimiento del cliente el vendedor solicita al equipo de seller support una colocacion sin el cliente incluido en los correos de seguimiento. solo el vendedor da seguimiento. solicitar a seller support sin incluir al cliente en los correos. seller support. proceso estandar seller support sos si el pedido es critico.">
+            <h3 class="case-title">Colocación SIN seguimiento del cliente</h3>
+            <p class="case-description">El vendedor solicita al equipo de Seller Support una colocación sin el cliente incluido en los correos de seguimiento. Solo el vendedor da seguimiento.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Solicitar a Seller Support sin incluir al cliente en los correos.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Seller Support.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Seller Support</span>
+            </div>
+            <a href="mailto:?subject=Solicitud%20Colocaci%C3%B3n%20SIN%20Seguimiento%20Cliente&body=Hola equipo Seller Support,%0A%0ASolicito colocación SIN seguimiento del cliente:%0A%0ANombre del cliente:%0ANúm. cuenta:%0ALista de productos (adjunto):%0AFecha requerida:%0ANotas especiales:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el pedido es crítico.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="colocacion" data-searchable="colocacion via sourcing (buzon corporativo) vendedor solicita al buzon corporativo grainger una colocacion donde el cliente puede estar incluido para seguimiento del pedido. solicitar al buzon corporativo grainger con la informacion del pedido. buzon corporativo grainger / sourcing. proceso estandar buzon corporativo sourcing sos si hay demora critica.">
+            <h3 class="case-title">Colocación vía Sourcing (buzón corporativo)</h3>
+            <p class="case-description">Vendedor solicita al buzón corporativo Grainger una colocación donde el cliente puede estar incluido para seguimiento del pedido.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Solicitar al buzón corporativo Grainger con la información del pedido.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Buzón corporativo Grainger / Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Buzón Corporativo</span><span class="system-tag">Sourcing</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay demora crítica.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="seguimiento" class="section-container" data-section="seguimiento">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📦 Seguimiento de pedido</h2>
+          <p class="section-subtitle">Cotizaciones no extendidas, cartas de proveedor, mejoras de folio y expeditación.</p>
+        </div>
+        <span class="cases-badge">4 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="seguimiento" data-searchable="cotizar productos no extendidos cotizar productos no extendidos en el catalogo grainger. generar folio en fuerza grainger. fuerza grainger. 6 dias fuerza grainger sos si el caso es critico.">
+            <h3 class="case-title">Cotizar productos no extendidos</h3>
+            <p class="case-description">Cotizar productos no extendidos en el catálogo Grainger.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Generar folio en Fuerza Grainger.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Fuerza Grainger.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">6 días</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Fuerza Grainger</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el caso es crítico.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="seguimiento" data-searchable="cartas de distribuidor / certificados de proveedor documentos que acreditan la relacion formal entre el proveedor y el fabricante para validar autenticidad y respaldo comercial. canalizar con sourcing y solicitudes msm. sourcing. 2 dias sourcing solicitudes msm sos en casos criticos.">
+            <h3 class="case-title">Cartas de distribuidor / Certificados de proveedor</h3>
+            <p class="case-description">Documentos que acreditan la relación formal entre el proveedor y el fabricante para validar autenticidad y respaldo comercial.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Canalizar con Sourcing y solicitudes MSM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">2 días</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Sourcing</span><span class="system-tag">Solicitudes MSM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS en casos críticos.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="seguimiento" data-searchable="actualizacion / mejora folio sourcing modificar o mejorar la informacion registrada en el folio de sourcing: materiales, condiciones comerciales o datos tecnicos. contactar sourcing y generar folio en solicitudes msm. sourcing. 2 dias sourcing solicitudes msm sos si exceden 48h de respuesta en fs.">
+            <h3 class="case-title">Actualización / mejora folio sourcing</h3>
+            <p class="case-description">Modificar o mejorar la información registrada en el folio de sourcing: materiales, condiciones comerciales o datos técnicos.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar Sourcing y generar folio en solicitudes MSM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">2 días</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Sourcing</span><span class="system-tag">Solicitudes MSM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si exceden 48h de respuesta en FS.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="seguimiento" data-searchable="expeditacion (pedidos ya colocados) acelerar proceso desde proveedor hasta llegada al almacen grainger. para sourcing: se requiere po para que compras tome responsabilidad. puede tomar tiempo extra con proveedores poco frecuentes. contactar compras / soporte campo y generar folio en field support. subir sos si excede 48h. compras / soporte campo. sos si +48h sin respuesta fs field support sos subir folio sos si excede 48 horas de espera.">
+            <h3 class="case-title">Expeditación (pedidos ya colocados)</h3>
+            <p class="case-description">Acelerar proceso desde proveedor hasta llegada al almacén Grainger. Para Sourcing: se requiere PO para que Compras tome responsabilidad. Puede tomar tiempo extra con proveedores poco frecuentes.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar Compras / Soporte Campo y generar folio en Field Support. Subir SOS si excede 48h.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Compras / Soporte Campo.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">SOS si +48h sin respuesta FS</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Field Support</span><span class="system-tag">SOS</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> Subir folio SOS si excede 48 horas de espera.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="sourcing" class="section-container" data-section="sourcing">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🔍 Sourcing / MSM</h2>
+          <p class="section-subtitle">Cotizaciones urgentes, priorización de folios, mejoras de precio y cartas de distribuidor.</p>
+        </div>
+        <span class="cases-badge">5 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="sourcing" data-searchable="cotizacion urgente via sourcing apoyo en cotizaciones especificas, urgentes o ligadas a licitaciones. clientes top 100 con productos bajo demanda o fuera de catalogo. levantar o dar seguimiento en solicitudes msm. sourcing. nacional: 2.5 dias · internacional: 5 dias solicitudes msm sos si se excede el tiempo.">
+            <h3 class="case-title">Cotización urgente vía sourcing</h3>
+            <p class="case-description">Apoyo en cotizaciones específicas, urgentes o ligadas a licitaciones. Clientes Top 100 con productos bajo demanda o fuera de catálogo.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Levantar o dar seguimiento en solicitudes MSM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Nacional: 2.5 días · Internacional: 5 días</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Solicitudes MSM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si se excede el tiempo.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="sourcing" data-searchable="priorizacion folios sourcing nacional / americano priorizar folios de sourcing nacional o americano cuando hay urgencia comercial. contactar al equipo sourcing, o subir solicitud a sos si se excedio el tiempo. sourcing. americano: 3 dias · nacional: 2 dias sourcing sos sos si rebasa sla y hay riesgo comercial.">
+            <h3 class="case-title">Priorización folios Sourcing Nacional / Americano</h3>
+            <p class="case-description">Priorizar folios de sourcing nacional o americano cuando hay urgencia comercial.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar al equipo Sourcing, o subir solicitud a SOS si se excedió el tiempo.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Americano: 3 días · Nacional: 2 días</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Sourcing</span><span class="system-tag">SOS</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si rebasa SLA y hay riesgo comercial.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="sourcing" data-searchable="alternativos para producto descontinuado encontrar reemplazos viables para productos descontinuados. crear folio en el foro de solicitudes msm. msm / sourcing. 2 dias habiles foro msm sos si rebasa sla y hay riesgo comercial.">
+            <h3 class="case-title">Alternativos para producto descontinuado</h3>
+            <p class="case-description">Encontrar reemplazos viables para productos descontinuados.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Crear folio en el foro de Solicitudes MSM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">MSM / Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">2 días hábiles</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Foro MSM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si rebasa SLA y hay riesgo comercial.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="sourcing" data-searchable="mejora de precio via sourcing solicitudes urgentes para ajustar precios y competir con otros proveedores o mejorar condiciones comerciales. contactar sourcing y generar folio en solicitudes msm. sourcing. 2 dias habiles sourcing solicitudes msm sos si se excede el sla.">
+            <h3 class="case-title">Mejora de precio vía sourcing</h3>
+            <p class="case-description">Solicitudes urgentes para ajustar precios y competir con otros proveedores o mejorar condiciones comerciales.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar Sourcing y generar folio en solicitudes MSM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">2 días hábiles</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Sourcing</span><span class="system-tag">Solicitudes MSM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si se excede el SLA.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="sourcing" data-searchable="carta de distribuidor autorizado solicitar carta de distribuidor autorizado. debe contar con nombre y numero del proveedor. contar con nombre y numero del proveedor y canalizar la solicitud al equipo sourcing. sourcing. 5 dias habiles sourcing sos solo para casos criticos.">
+            <h3 class="case-title">Carta de distribuidor autorizado</h3>
+            <p class="case-description">Solicitar carta de distribuidor autorizado. Debe contar con nombre y número del proveedor.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contar con nombre y número del proveedor y canalizar la solicitud al equipo Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">5 días hábiles</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Sourcing</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS solo para casos críticos.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="seleccion-producto" class="section-container" data-section="seleccion-producto">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧩 Selección de producto</h2>
+          <p class="section-subtitle">País de origen, cruces de referencia, alternativos y solicitudes de certificados.</p>
+        </div>
+        <span class="cases-badge">4 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="seleccion-producto" data-searchable="revision de pais de origen validar pais de origen de productos del catalogo grainger. el equipo de sourcing cuenta con un portafolio especifico. revisar el portafolio de pais de origen. contactar sourcing para soporte. sourcing. 2 dias portafolio pais de origen sos si la urgencia comercial lo amerita.">
+            <h3 class="case-title">Revisión de país de origen</h3>
+            <p class="case-description">Validar país de origen de productos del catálogo Grainger. El equipo de Sourcing cuenta con un portafolio específico.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Revisar el Portafolio de País de Origen. Contactar Sourcing para soporte.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">2 días</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Portafolio País de Origen</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si la urgencia comercial lo amerita.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="seleccion-producto" data-searchable="cruces de referencia de materiales solicitar cruces de referencias desde una linea. subir archivo en formato flux en el portal de proyectos. subir archivo formato flux en portal de proyectos. contactar joel lopez o victor carrillo. joel.lopez@grainger.com · victor.carrillo@grainger.com 1-100ln: 0.7d · 100-200: 1.3d · 200-300: 2d · 300-400: 2.7d · +500: en revision flux portal de proyectos sos para urgencias criticas.">
+            <h3 class="case-title">Cruces de referencia de materiales</h3>
+            <p class="case-description">Solicitar cruces de referencias desde una línea. Subir archivo en formato Flux en el Portal de Proyectos.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Subir archivo formato Flux en Portal de Proyectos. Contactar Joel Lopez o Victor Carrillo.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Joel.Lopez@grainger.com · Victor.Carrillo@grainger.com</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">1-100Ln: 0.7d · 100-200: 1.3d · 200-300: 2d · 300-400: 2.7d · +500: en revisión</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Flux</span><span class="system-tag">Portal de Proyectos</span>
+            </div>
+            <a href="mailto:Joel.Lopez@grainger.com;Victor.Carrillo@grainger.com?subject=Solicitud%20Cruces%20de%20Referencia%20de%20Materiales&body=Hola Joel / Victor,%0A%0ASolicito apoyo para cruces de referencia de materiales:%0A%0ACliente:%0ANúm. cuenta:%0ANúm. de líneas:%0AFormato: Flux (adjunto)%0AFecha requerida:%0ANotas:%0A%0AGracias." class="email-btn">📧 Abrir plantilla (Joel.Lopez@grainger.com;Victor.Carrillo@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para urgencias críticas.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="seleccion-producto" data-searchable="alternativos para producto descontinuado en caso de que un producto haya sido descontinuado, el cliente puede solicitar una alternativa viable. generar folio en solicitudes msm. contactar equipo sourcing. sourcing. 2 dias habiles solicitudes msm sos si rebasa sla y hay riesgo comercial.">
+            <h3 class="case-title">Alternativos para producto descontinuado</h3>
+            <p class="case-description">En caso de que un producto haya sido descontinuado, el cliente puede solicitar una alternativa viable.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Generar folio en solicitudes MSM. Contactar equipo Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">2 días hábiles</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Solicitudes MSM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si rebasa SLA y hay riesgo comercial.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="seleccion-producto" data-searchable="solicitudes de certificados documentacion tecnica o legal de productos. ⚠️ certificados de origen no se realizan por temas de compliance. canalizar con sourcing y solicitudes msm. sourcing. fichas tecnicas: 3d · hojas seguridad: 3d · certificados: 6d sourcing solicitudes msm sos si la necesidad es critica y vencio el plazo.">
+            <h3 class="case-title">Solicitudes de certificados</h3>
+            <p class="case-description">Documentación técnica o legal de productos. ⚠️ Certificados de origen NO se realizan por temas de compliance.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Canalizar con Sourcing y solicitudes MSM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Sourcing.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Fichas técnicas: 3d · Hojas seguridad: 3d · Certificados: 6d</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Sourcing</span><span class="system-tag">Solicitudes MSM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si la necesidad es crítica y venció el plazo.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="clpm" class="section-container" data-section="clpm">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📝 CLPM</h2>
+          <p class="section-subtitle">Contratos nuevos, acuerdos legales, licitaciones, consignación, KeepStock y análisis financiero CPT. Aplica para proyectos +100 líneas, $1M+ MXN o que requieran firma de contrato.</p>
+        </div>
+        <span class="cases-badge">5 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="clpm" data-searchable="contrato nuevo creacion de contrato formal con el cliente, usando formato del cliente o formato grainger. levantar folio en vision3x y completar documentacion requerida. contactar clpm. clpm. proceso estandar vision3x sos para casos criticos.">
+            <h3 class="case-title">Contrato nuevo</h3>
+            <p class="case-description">Creación de contrato formal con el cliente, usando formato del cliente o formato Grainger.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Levantar folio en Vision3X y completar documentación requerida. Contactar CLPM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">CLPM.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Vision3X</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para casos críticos.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="clpm" data-searchable="cotizacion estrategica (rfp, rfq, licitacion) licitaciones formales o cotizaciones de alto valor que implican procesos legales o estrategicos. validar requisitos y levantar folio en vision3x. contactar clpm. clpm. proceso estandar vision3x clpm sos si el tiempo o impacto lo amerita.">
+            <h3 class="case-title">Cotización estratégica (RFP, RFQ, licitación)</h3>
+            <p class="case-description">Licitaciones formales o cotizaciones de alto valor que implican procesos legales o estratégicos.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Validar requisitos y levantar folio en Vision3X. Contactar CLPM.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">CLPM.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Vision3X</span><span class="system-tag">CLPM</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el tiempo o impacto lo amerita.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="clpm" data-searchable="acuerdo de confidencialidad / propiedad intelectual solicitud de revision y firma de acuerdos legales previos a negociaciones. validar requisitos y levantar folio en vision3x. clpm / legal. proceso estandar vision3x sos para casos criticos.">
+            <h3 class="case-title">Acuerdo de confidencialidad / Propiedad intelectual</h3>
+            <p class="case-description">Solicitud de revisión y firma de acuerdos legales previos a negociaciones.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Validar requisitos y levantar folio en Vision3X.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">CLPM / Legal.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Vision3X</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para casos críticos.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="clpm" data-searchable="consignacion o keepstock solicitudes relacionadas con modelos de inventario gestionado o consignado. validar requisitos y levantar folio en vision3x. clpm. proceso estandar vision3x sos si hay riesgo critico.">
+            <h3 class="case-title">Consignación o KeepStock</h3>
+            <p class="case-description">Solicitudes relacionadas con modelos de inventario gestionado o consignado.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Validar requisitos y levantar folio en Vision3X.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">CLPM.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Vision3X</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay riesgo crítico.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="clpm" data-searchable="analisis financiero cpt evaluacion de viabilidad financiera de una propuesta comercial. validar requisitos y levantar folio en vision3x. clpm. proceso estandar vision3x sos para urgencias estrategicas.">
+            <h3 class="case-title">Análisis financiero CPT</h3>
+            <p class="case-description">Evaluación de viabilidad financiera de una propuesta comercial.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Validar requisitos y levantar folio en Vision3X.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">CLPM.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Vision3X</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para urgencias estratégicas.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="garantias" class="section-container" data-section="garantias">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">↩ Garantías y devoluciones</h2>
+          <p class="section-subtitle">Recolecciones por error, devoluciones del cliente, garantías y refacturación. SLA general: 48 horas para atender folio.</p>
+        </div>
+        <span class="cases-badge">4 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="garantias" data-searchable="recoleccion por error de grainger cliente solicita que se recoja el producto por error en el surtido o entrega. levantar folio spc. spc. 48 horas para atender folio spc sos si el caso es critico.">
+            <h3 class="case-title">Recolección por error de Grainger</h3>
+            <p class="case-description">Cliente solicita que se recoja el producto por error en el surtido o entrega.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Levantar folio SPC.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">SPC.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">48 horas para atender folio</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">SPC</span>
+            </div>
+            <a href="mailto:?subject=Recolecci%C3%B3n%20por%20Error%20Grainger%20-%20%5BNombre%20Cliente%5D&body=Hola equipo SPC,%0A%0ASolicito recolección por error de Grainger:%0A%0ACliente:%0ANúm. cuenta:%0APedido #:%0AProducto(s) incorrectos:%0AProducto(s) correcto(s) esperados:%0ADirección de recolección:%0ADescripción del error:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el caso es crítico.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="garantias" data-searchable="devolucion por decision del cliente cliente desea devolver el producto por decision propia. el cliente tiene 30 dias naturales desde la entrega para devolver. crear folio spc para validar politica aplicable. spc. dentro de 30 dias naturales desde entrega spc sos en casos sensibles con impacto relevante.">
+            <h3 class="case-title">Devolución por decisión del cliente</h3>
+            <p class="case-description">Cliente desea devolver el producto por decisión propia. El cliente tiene 30 días naturales desde la entrega para devolver.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Crear folio SPC para validar política aplicable.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">SPC.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Dentro de 30 días naturales desde entrega</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">SPC</span>
+            </div>
+            <a href="mailto:?subject=Devoluci%C3%B3n%20por%20Decisi%C3%B3n%20del%20Cliente%20-%20%5BNombre%20Cliente%5D&body=Hola equipo SPC,%0A%0ASolicito apoyo para devolución por decisión del cliente:%0A%0ACliente:%0ANúm. cuenta:%0APedido #:%0AProducto(s) a devolver:%0AFecha de entrega original:%0AMotivo de devolución:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS en casos sensibles con impacto relevante.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="garantias" data-searchable="garantias cubre defectos de fabricacion, mano de obra de reparacion y/o accesorios faltantes. seguir poliza de garantia y canalizar con spc. spc / garantias. 48 horas para atender folio poliza de garantia spc sos si el cliente o servicio esta en riesgo.">
+            <h3 class="case-title">Garantías</h3>
+            <p class="case-description">Cubre defectos de fabricación, mano de obra de reparación y/o accesorios faltantes.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Seguir póliza de garantía y canalizar con SPC.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">SPC / Garantías.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">48 horas para atender folio</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Póliza de Garantía</span><span class="system-tag">SPC</span>
+            </div>
+            <a href="mailto:?subject=Solicitud%20Garant%C3%ADa%20-%20%5BNombre%20Cliente%5D&body=Hola equipo SPC,%0A%0ASolicito apoyo para garantía:%0A%0ACliente:%0ANúm. cuenta:%0APedido #:%0AProducto / SKU:%0ADefecto reportado:%0AFecha de compra:%0AEvidencia (adjunto):%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el cliente o servicio está en riesgo.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="garantias" data-searchable="refacturacion / notas de cargo y credito correccion de factura o ajustes contables por errores, devoluciones o garantias. crear folio spc para validar caso y politica correspondiente. spc / facturacion. 48 horas para atender folio spc sos para casos criticos no resueltos.">
+            <h3 class="case-title">Refacturación / Notas de cargo y crédito</h3>
+            <p class="case-description">Corrección de factura o ajustes contables por errores, devoluciones o garantías.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Crear folio SPC para validar caso y política correspondiente.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">SPC / Facturación.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">48 horas para atender folio</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">SPC</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para casos críticos no resueltos.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="ecommerce" class="section-container" data-section="ecommerce">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🌐 Ecommerce</h2>
+          <p class="section-subtitle">Integración ePro, micrositios, PunchOut, catálogos personalizados e incidencias de plataforma.</p>
+        </div>
+        <span class="cases-badge">6 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="ecommerce" data-searchable="integracion con software de adquisicion (epro) clientes que desean integrar su plataforma epro con grainger. colaborar con el equipo de ecommerce. comunicarse con especialistas ecommerce. especialistas ecommerce. proceso estandar ecommerce sos si la integracion detiene operacion critica.">
+            <h3 class="case-title">Integración con software de adquisición (ePro)</h3>
+            <p class="case-description">Clientes que desean integrar su plataforma ePro con Grainger.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Colaborar con el equipo de Ecommerce. Comunicarse con Especialistas Ecommerce.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Especialistas Ecommerce.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Ecommerce</span>
+            </div>
+            <a href="mailto:epromx@grainger.com?subject=Integraci%C3%B3n%20ePro%20-%20%5BNombre%20Cliente%5D&body=Hola equipo Ecommerce,%0A%0ASolicito apoyo para integración ePro:%0A%0ACliente:%0ANúm. cuenta:%0APlataforma de adquisición:%0AContacto técnico del cliente:%0ACorreo del contacto:%0AFecha límite requerida:%0ANotas:%0A%0AGracias." class="email-btn">📧 Abrir plantilla (epromx@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si la integración detiene operación crítica.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="ecommerce" data-searchable="catalogo personalizado / punchout clientes que solicitan una vista de catalogo en grainger.com o un sitio punchout con vista seleccionada de productos. comunicarse con especialistas ecommerce. para actualizaciones de direccion shipto, contactar analista soporte micrositios. especialistas ecommerce / analista soporte micrositios. proceso estandar ecommerce sos si el cliente esta bloqueado operativamente.">
+            <h3 class="case-title">Catálogo personalizado / PunchOut</h3>
+            <p class="case-description">Clientes que solicitan una vista de catálogo en Grainger.com o un sitio PunchOut con vista seleccionada de productos.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Comunicarse con Especialistas Ecommerce. Para actualizaciones de dirección ShipTo, contactar Analista Soporte Micrositios.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Especialistas Ecommerce / Analista Soporte Micrositios.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Ecommerce</span>
+            </div>
+            <a href="mailto:epromx@grainger.com?subject=Cat%C3%A1logo%20Personalizado%20%2F%20PunchOut%20-%20%5BNombre%20Cliente%5D&body=Hola equipo Ecommerce,%0A%0ASolicito apoyo para:%0A[ ] Catálogo personalizado%0A[ ] Configuración PunchOut%0A[ ] Actualización PunchOut%0A%0ACliente:%0ANúm. cuenta:%0ARequerimiento específico:%0A%0AGracias." class="email-btn">📧 Abrir plantilla (epromx@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el cliente está bloqueado operativamente.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="ecommerce" data-searchable="discrepancias o fallos en plataforma clientes que experimentan discrepancias o fallos en sus plataformas integradas (epro, punchout). incidencias: falta de visibilidad de productos, botones bloqueados, errores de conectividad, actualizacion de categoria. colaborar con equipo ecommerce o crear solicitud por correo epromx@grainger.com. soporte ecommerce. proceso estandar soporte ecommerce sos si la falla detiene operacion del cliente.">
+            <h3 class="case-title">Discrepancias o fallos en plataforma</h3>
+            <p class="case-description">Clientes que experimentan discrepancias o fallos en sus plataformas integradas (ePro, PunchOut). Incidencias: falta de visibilidad de productos, botones bloqueados, errores de conectividad, actualización de categoría.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Colaborar con equipo Ecommerce o crear solicitud por correo epromx@grainger.com.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Soporte Ecommerce.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Soporte Ecommerce</span>
+            </div>
+            <a href="mailto:epromx@grainger.com?subject=Incidencia%20Plataforma%20Ecommerce%20-%20%5BNombre%20Cliente%5D&body=Hola equipo Ecommerce,%0A%0AReporto la siguiente incidencia en plataforma:%0A%0ACliente:%0ANúm. cuenta:%0ATipo de incidencia:%0A[ ] Falta visibilidad de productos%0A[ ] Botón bloqueado%0A[ ] Error de conectividad%0A[ ] Actualización de categoría%0A[ ] Otro: ____%0A%0ADescripción del problema:%0ACaptura de pantalla (adjunto):%0A%0AGracias." class="email-btn">📧 Abrir plantilla (epromx@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si la falla detiene operación del cliente.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="ecommerce" data-searchable="fusion de id / multiples cuentas g.com clientes que compran en varias cuentas y desean fusionar ids de g.com o anadir cuentas a su perfil. contactar a la analista soporte micrositios. analista soporte micrositios. proceso estandar soporte micrositios sos si el cliente tiene urgencia operativa.">
+            <h3 class="case-title">Fusión de ID / múltiples cuentas G.com</h3>
+            <p class="case-description">Clientes que compran en varias cuentas y desean fusionar IDs de G.com o añadir cuentas a su perfil.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar a la Analista Soporte Micrositios.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Analista Soporte Micrositios.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Soporte Micrositios</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si el cliente tiene urgencia operativa.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="ecommerce" data-searchable="informe de usuarios de cuenta reporte de compras a nivel de codigo de cuenta, subpista o seguimiento. contactar al equipo de facturacion para informacion de compras. comunicarse con especialistas ecommerce. facturacion / especialistas ecommerce. proceso estandar facturacion ecommerce sos para casos criticos.">
+            <h3 class="case-title">Informe de usuarios de cuenta</h3>
+            <p class="case-description">Reporte de compras a nivel de código de cuenta, subpista o seguimiento.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar al equipo de Facturación para información de compras. Comunicarse con Especialistas Ecommerce.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Facturación / Especialistas Ecommerce.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Facturación</span><span class="system-tag">Ecommerce</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS para casos críticos.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="ecommerce" data-searchable="estatus de pedido en punchout el cliente actualmente no puede consultar el estatus de sus pedidos directamente en punchout. el usuario debe consultar a su ejecutivo grainger para revisar el estatus. contactar al equipo de soporte ecommerce para consulta de estatus. soporte ecommerce. proceso estandar soporte ecommerce sos si hay urgencia de seguimiento del cliente.">
+            <h3 class="case-title">Estatus de pedido en PunchOut</h3>
+            <p class="case-description">El cliente actualmente no puede consultar el estatus de sus pedidos directamente en PunchOut. El usuario debe consultar a su ejecutivo Grainger para revisar el estatus.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Contactar al equipo de Soporte Ecommerce para consulta de estatus.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Soporte Ecommerce.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Soporte Ecommerce</span>
+            </div>
+            <a href="mailto:epromx@grainger.com?subject=Consulta%20Estatus%20Pedido%20PunchOut%20-%20%5BNombre%20Cliente%5D&body=Hola equipo Ecommerce,%0A%0ASolicito consulta de estatus de pedido en PunchOut:%0A%0ACliente:%0ANúm. cuenta:%0APedido #:%0AFecha de colocación:%0A%0AGracias." class="email-btn">📧 Abrir plantilla (epromx@grainger.com)</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay urgencia de seguimiento del cliente.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+    <section id="keepstock" class="section-container" data-section="keepstock">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📊 Keepstock</h2>
+          <p class="section-subtitle">Soluciones de inventario gestionado, solicitudes de inventario y condiciones mínimas de compra.</p>
+        </div>
+        <span class="cases-badge">3 casos</span>
+      </div>
+      <div class="cases-grid">
+        
+          <div class="case-card" data-section="keepstock" data-searchable="solicitud de solucion keepstock clientes que desean iniciar una solucion keepstock. revisar la informacion necesaria antes de iniciar. revisar informacion necesaria para iniciar. colaborar con el equipo de keepstock. equipo keepstock. proceso estandar keepstock sos si hay riesgo a la relacion comercial.">
+            <h3 class="case-title">Solicitud de solución Keepstock</h3>
+            <p class="case-description">Clientes que desean iniciar una solución Keepstock. Revisar la información necesaria antes de iniciar.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Revisar información necesaria para iniciar. Colaborar con el equipo de Keepstock.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Equipo Keepstock.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Keepstock</span>
+            </div>
+            <a href="mailto:?subject=Solicitud%20Soluci%C3%B3n%20Keepstock%20-%20%5BNombre%20Cliente%5D&body=Hola equipo Keepstock,%0A%0ASolicito información e inicio de solución Keepstock:%0A%0ACliente:%0ANúm. cuenta:%0AUbicación de la planta / almacén:%0ATipo de solución de interés:%0AVolúmen estimado de compra mensual:%0AContacto del cliente:%0A%0AGracias." class="email-btn">📧 Abrir plantilla de correo</a>
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay riesgo a la relación comercial.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="keepstock" data-searchable="solicitud de inventario (proceso) clientes que solicitan una solucion de inventario. revisar el proceso completo antes de iniciar. seguir el proceso de solicitud de inventario. colaborar con equipo keepstock. equipo keepstock. proceso estandar keepstock sos si hay urgencia critica.">
+            <h3 class="case-title">Solicitud de inventario (proceso)</h3>
+            <p class="case-description">Clientes que solicitan una solución de inventario. Revisar el proceso completo antes de iniciar.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Seguir el Proceso de Solicitud de Inventario. Colaborar con equipo Keepstock.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Equipo Keepstock.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Keepstock</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> SOS si hay urgencia crítica.
+            </div>
+          </div>
+        
+          <div class="case-card" data-section="keepstock" data-searchable="compras minimas mensuales (requisito) el cliente puede solicitar cualquiera de las soluciones keepstock, siempre que cumpla con la compra minima mensual requerida para cada solucion. validar que el cliente cumple con las compras minimas mensuales. consultar tabla de condiciones minimas. equipo keepstock. proceso estandar keepstock consultar con equipo keepstock ante dudas sobre requisitos.">
+            <h3 class="case-title">Compras mínimas mensuales (requisito)</h3>
+            <p class="case-description">El cliente puede solicitar cualquiera de las soluciones Keepstock, siempre que cumpla con la compra mínima mensual requerida para cada solución.</p>
+            <div class="case-info">
+              <div class="info-row"><span class="info-label">Cómo</span><span class="info-value">Validar que el cliente cumple con las compras mínimas mensuales. Consultar tabla de condiciones mínimas.</span></div>
+              <div class="info-row"><span class="info-label">Soporte</span><span class="info-value">Equipo Keepstock.</span></div>
+              <div class="info-row"><span class="info-label">SLA</span><span class="sla-badge">Proceso estándar</span></div>
+            </div>
+            <div class="systems-tags">
+              <span class="system-tag">Keepstock</span>
+            </div>
+            
+            <div class="escalation-box">
+              <span class="escalation-label">Escalación:</span> Consultar con equipo Keepstock ante dudas sobre requisitos.
+            </div>
+          </div>
+        
+      </div>
+    </section>
+  
+      
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-left">Desarrollado por <strong>Customer Experience Excellence</strong> · GMEX</div>
+        <div class="footer-right">Versión 2.0 — centraliza rutas, sistemas, correos y SLAs del proceso comercial.</div>
+      </footer>
+    </main>
+  </div>
+  
+  <script>
+    // State
+    var currentSection = 'all';
+    var currentSearch = '';
+    
+    // Normalize text for search (remove accents)
+    function normalizeText(text) {
+      return text.toLowerCase()
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/ñ/g, 'n');
+    }
+    
+    // Navigate to consulta page
+    function goToConsulta(sectionId) {
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('consultaPage').classList.add('visible');
+      
+      if (sectionId && sectionId !== 'all') {
+        filterBySection(sectionId);
+        setTimeout(function() {
+          var el = document.getElementById(sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100);
+      } else {
+        filterBySection('all');
+      }
+    }
+    
+    // Navigate back to landing
+    function goToLanding() {
+      document.getElementById('consultaPage').classList.remove('visible');
+      document.getElementById('landingPage').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+    
+    // Quick search from landing
+    function quickSearch(term) {
+      document.getElementById('landingPage').classList.add('hidden');
+      document.getElementById('consultaPage').classList.add('visible');
+      document.getElementById('searchInput').value = term;
+      currentSearch = term;
+      updateFilters();
+    }
+    
+    // Handle landing search
+    function handleLandingSearch(event) {
+      if (event.key === 'Enter') {
+        performLandingSearch();
+      }
+    }
+    
+    // Perform landing search
+    function performLandingSearch() {
+      var term = document.getElementById('landingSearchInput').value.trim();
+      if (term) {
+        quickSearch(term);
+      } else {
+        goToConsulta('all');
+      }
+    }
+    
+    // Filter by section
+    function filterBySection(sectionId) {
+      currentSection = sectionId;
+      updateFilters();
+      
+      // Update active states
+      document.querySelectorAll('.filter-chip').forEach(function(chip) {
+        chip.classList.remove('active');
+        if (chip.getAttribute('data-filter') === sectionId) {
+          chip.classList.add('active');
+        }
+      });
+      
+      document.querySelectorAll('.nav-item').forEach(function(nav) {
+        nav.classList.remove('active');
+        if (nav.getAttribute('data-nav') === sectionId) {
+          nav.classList.add('active');
+        }
+      });
+      
+      // Scroll to section if specific section selected
+      if (sectionId !== 'all') {
+        var el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+    
+    // Handle search input
+    function handleSearch(event) {
+      if (event.key === 'Enter') {
+        performSearch();
+      }
+    }
+    
+    // Perform search
+    function performSearch() {
+      currentSearch = document.getElementById('searchInput').value.trim();
+      updateFilters();
+    }
+    
+    // Clear all filters
+    function clearFilters() {
+      currentSection = 'all';
+      currentSearch = '';
+      document.getElementById('searchInput').value = '';
+      
+      document.querySelectorAll('.filter-chip').forEach(function(chip) {
+        chip.classList.remove('active');
+        if (chip.getAttribute('data-filter') === 'all') {
+          chip.classList.add('active');
+        }
+      });
+      
+      document.querySelectorAll('.nav-item').forEach(function(nav) {
+        nav.classList.remove('active');
+        if (nav.getAttribute('data-nav') === 'all') {
+          nav.classList.add('active');
+        }
+      });
+      
+      updateFilters();
+    }
+    
+    // Update filters and visibility
+    function updateFilters() {
+      var normalizedSearch = normalizeText(currentSearch);
+      var totalVisible = 0;
+      
+      // Process each section
+      document.querySelectorAll('.section-container').forEach(function(section) {
+        var sectionId = section.getAttribute('data-section');
+        var matchesSection = currentSection === 'all' || currentSection === sectionId;
+        
+        if (!matchesSection) {
+          section.classList.add('hidden');
+          return;
+        }
+        
+        // Process cards in this section
+        var cards = section.querySelectorAll('.case-card');
+        var visibleInSection = 0;
+        
+        cards.forEach(function(card) {
+          var searchable = card.getAttribute('data-searchable') || '';
+          var matchesSearch = !normalizedSearch || searchable.indexOf(normalizedSearch) !== -1;
+          
+          if (matchesSearch) {
+            card.classList.remove('hidden');
+            visibleInSection++;
+            totalVisible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        
+        // Hide section if no visible cards
+        if (visibleInSection === 0) {
+          section.classList.add('hidden');
+        } else {
+          section.classList.remove('hidden');
+        }
+      });
+      
+      // Update results count
+      var countEl = document.getElementById('resultsCount');
+      if (currentSearch || currentSection !== 'all') {
+        countEl.textContent = 'Mostrando ' + totalVisible + ' resultado' + (totalVisible !== 1 ? 's' : '');
+      } else {
+        countEl.textContent = 'Mostrando todos los resultados (' + totalVisible + ' casos)';
+      }
+      
+      // Show/hide no results message
+      var noResultsEl = document.getElementById('noResults');
+      if (totalVisible === 0) {
+        noResultsEl.classList.add('visible');
+      } else {
+        noResultsEl.classList.remove('visible');
+      }
+    }
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      // Start on landing page
+    });
+  </script>
+</body>
+</html>
